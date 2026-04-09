@@ -22,17 +22,23 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.x'
+          
+        # Restore using SOLUTION
+      - name: Restore dependencies
+        run: dotnet restore FactoryMS.API/FactoryMS.API.sln
 
-      - name: Build with dotnet
-        run: dotnet build --configuration Release
+        # Build using SOLUTION
+      - name: Build solution
+        run: dotnet build FactoryMS.API/FactoryMS.API.sln -c Release --no-restore
 
+        # Publish ONLY API project - SPECIFY THE PROJECT PATH
       - name: dotnet publish
-        run: dotnet publish API/FactoryMS.API/FactoryMS.sln -c Release -o "${{env.DOTNET_ROOT}}/myapp"
+        run: dotnet publish FactoryMS.API/FactoryMS.API.csproj -c Release -o "${{env.DOTNET_ROOT}}/myapp"
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
-          name: .net-app
+          name: factoryms-api
           path: ${{env.DOTNET_ROOT}}/myapp
 
   deploy:
@@ -46,7 +52,7 @@ jobs:
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
-          name: .net-app
+          name: factoryms-api
       
       - name: Login to Azure
         uses: azure/login@v2
