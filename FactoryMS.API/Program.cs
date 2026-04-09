@@ -58,8 +58,6 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
-app.SeedDatabase(builder.Configuration);
-
 app.UseHttpsRedirection();
 app.UseCors("AllowAll");
 app.UseAuthentication();

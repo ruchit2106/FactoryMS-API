@@ -39,27 +39,6 @@ public static class StartupConfig
         
     }
 
-    public static IApplicationBuilder SeedDatabase(this IApplicationBuilder app, IConfiguration configuration)
-    {
-        using var scope = app.ApplicationServices.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<FactoryDbContext>();
-
-        if (!db.Users.Any())
-        {
-            db.Users.Add(new FactoryMS.Domain.Entities.User
-            {
-                Name = configuration["Owner:Name"]!,
-                Email = configuration["Owner:Email"]!,
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(configuration["Owner:DefaultPassword"]!),
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            });
-            db.SaveChanges();
-        }
-
-        return app;
-    }
-
     public static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<FactoryDbContext>(options =>
