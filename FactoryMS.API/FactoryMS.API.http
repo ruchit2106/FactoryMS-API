@@ -1,0 +1,6 @@
+@FactoryMS.API_HostAddress = http://localhost:5069
+
+GET {{FactoryMS.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
