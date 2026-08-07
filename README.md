@@ -1,6 +1,6 @@
 # FactoryMS API
 
-REST API for a steel coil manufacturing plant. Manages coil orders, furnaces,
+REST API for a steel coil Heat Treatment plant. Manages coil orders, furnaces,
 employees and client companies, with automatic furnace scheduling and monthly
 payroll calculation.
 
