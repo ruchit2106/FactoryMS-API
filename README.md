@@ -22,8 +22,6 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "your_connection_s
 dotnet user-secrets set "Jwt:Key" "your_signing_key"
 ```
 
-Swagger is available at `/swagger` in development.
-
 ## Requirements
 
 - .NET 9 SDK
