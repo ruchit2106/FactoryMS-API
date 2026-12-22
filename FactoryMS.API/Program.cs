@@ -84,6 +84,12 @@ if (fileLogger is not null)
     app.UseSerilogRequestLogging(options =>
     {
         options.Logger = fileLogger;
+        options.MessageTemplate = "{ClientIp} {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0} ms";
+        options.EnrichDiagnosticContext = (diagnostics, context) =>
+        {
+            var ip = context.Connection.RemoteIpAddress;
+            diagnostics.Set("ClientIp", (ip is { IsIPv4MappedToIPv6: true } ? ip.MapToIPv4() : ip)?.ToString() ?? "-");
+        };
         options.GetLevel = (context, _, exception) =>
             exception is not null || context.Response.StatusCode >= 500 ? LogEventLevel.Error
             : context.Response.StatusCode >= 400 ? LogEventLevel.Warning
